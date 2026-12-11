@@ -88,3 +88,9 @@ Version 0.2.2 scopes badges, popup status, capture controls and spectrum request
 `python tools/extension_check.py --visualizer --tab-scope` passed in a fresh isolated Chrome profile. The test opens two real fixture tabs and checks owner/other/global badge text, separate popup state, blank other-tab levels, rejected wrong-tab and unscoped spectrum requests, and unchanged owner filtering after other-tab Start/Stop/mode requests. It also verifies correct ownership and badges across actual service-worker replacement, explicit stop followed by capture on the second tab, restart, tab closure and output-suspension recovery. `python tools/extension_check.py --model-failure` also passed against the final build. Each extension test now uses a fresh temporary profile to avoid stale service-worker registrations from a previously installed unpacked build.
 
 Preserved results: `tests/evidence/tab-scope-extension.json` and `tests/evidence/tab-scope-model-failure.json`. The reviewed other-tab UI screenshot is `docs/popup-other-tab.png`. This remains one captured tab at a time; simultaneous independent captures were not added.
+
+## Extension icon update — 11 December 2026
+
+Version 0.2.3 adds a speech-bubble/waveform logo. The manifest references PNG assets for both the toolbar action and extension identity; the popup uses the matching SVG. The 16, 24, 32, 48 and 128 pixel PNGs were checked for correct dimensions and alpha channels. The icon was visually reviewed, and all manifest paths and source/build parity checks passed. This asset-only update did not change audio processing.
+
+Version 0.2.4 removes the two background bars and centers the speech bubble and its three internal bars. The final PNG and SVG assets were visually reviewed, and manifest assets and source/build parity were checked again.

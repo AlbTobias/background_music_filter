@@ -3,3 +3,7 @@ __pycache__/
 .test-browser/
 tests/generated/
 tests/results/
+
+# Local icon authoring tool and preview; packaged assets stay in src/icons/.
+/tools/generate_icons.py
+/docs/icon-preview.png

@@ -45,16 +45,8 @@ summary:focus-visible {
 .brand-icon {
   width: 34px;
   height: 36px;
-  display: grid;
-  place-items: center;
-  color: var(--mint);
-  border: 1px solid #a6f0c528;
-  border-radius: 11px;
-  background: #a6f0c50b;
-}
-.brand-icon svg {
-  width: 22px;
-  height: 22px;
+  display: block;
+  flex-shrink: 0;
 }
 .brand {
   flex: 1;

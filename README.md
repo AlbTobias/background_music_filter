@@ -22,6 +22,8 @@ Each toolbar popup is scoped to the tab it opens on. Other tabs show no active b
 
 ## Live audio graph (v0.2.1)
 
+The toolbar and extension manager use the Dialogue Focus logo: a centered mint speech bubble with three waveform bars on a dark tile. Packaged PNG sizes are 16, 24, 32, 48 and 128 pixels; the popup uses the matching vector logo. Finished assets are in `src/icons/` and are copied into `dist/` by the extension build.
+
 The toolbar popup overlays three live frequency lines on one graph: blue **Input** (original tab audio), green **Output** (the playback mix), and dashed amber **Removed / changed** (time-aligned input minus playback). The x-axis uses the same 64 logarithmic bands from 50 Hz to 16 kHz. The y-axis shows spectral level from 0 to −84 dBFS in labeled 12 dB steps. Legend readouts show overall mono RMS levels in dBFS. The visualizer downmixes to mono, so stereo phase cancellation can hide content.
 
 The difference is computed from audio samples before taking its spectrum. In filtering mode, only the monitoring copy of the input is delayed by the known 30 ms filter-path delay to align it with output. In passthrough it uses zero alignment delay and should show a near-silent difference. This residual includes reduced music, changed speech and processing artifacts; it is not a clean music stem or a separation-quality score. Brief transitions are hidden while the views settle. The FFT has 2048 samples (about 43 ms at 48 kHz), so it summarizes a short window rather than individual transients.
