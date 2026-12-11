@@ -3,14 +3,17 @@ from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '.test-browser/python'))
-import json, os, subprocess, time, urllib.request, threading, functools, http.server, shutil
+import json, os, subprocess, time, urllib.request, threading, functools, http.server, shutil, tempfile
 import websocket
 
 def main():
     broken = '--model-failure' in sys.argv
     youtube = '--youtube' in sys.argv
-    profile = ROOT / '.test-browser/extension-profile'
-    profile.mkdir(parents=True, exist_ok=True)
+    # A reused profile can keep an already-installed unpacked extension's old
+    # service-worker registration, even when loadUnpacked returns its same ID.
+    profile_root = ROOT / '.test-browser'
+    profile_root.mkdir(exist_ok=True)
+    profile = Path(tempfile.mkdtemp(prefix='extension-',dir=profile_root))
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     browser = os.environ.get('CHROME_PATH', r'C:\Program Files\Google\Chrome\Application\chrome.exe')
@@ -74,12 +77,13 @@ def main():
         call('Extensions.triggerAction',{'id':extension,'targetId':action_tab})
         time.sleep(.5)
         # A persistent extension page survives closure of the captured tab.
-        popup={'targetId':call('Target.createTarget',{'url':f'chrome-extension://{extension}/popup.html'})['targetId']}
+        popup={'targetId':call('Target.createTarget',{'url':f'chrome-extension://{extension}/popup.html','background':True})['targetId']}
         ui=attach(popup['targetId'])
         time.sleep(.3)
+        assert evaluate(ui,'chrome.runtime.getManifest().version') == json.loads((ROOT/'dist/manifest.json').read_text())['version']
         tab_id=evaluate(ui,"chrome.tabs.query({}).then(t=>t.find(x=>x.url === "+json.dumps(source_url)+").id)")
         def command(kind,**data):
-            payload={'target':'background','type':kind,**data}
+            payload={'target':'background','type':kind,'tabId':tab_id,**data}
             return evaluate(ui,'chrome.runtime.sendMessage('+json.dumps(payload)+')')
         report={'chrome':info,'source':source_url,'playbackStart':playback_start,'checks':{}}
         state=command('start',tabId=tab_id,filter=True)
@@ -113,12 +117,64 @@ def main():
             print('YouTube audio check pending:',json.dumps(report['playbackAfter']),json.dumps(report['pageText'][:600]),flush=True)
             return
         assert report['checks']['running']['io']['inputRms'] > 0, 'No audio reached the worklet'
+        other_id = None
+        def badge_text(target_id=None):
+            return evaluate(ui,'chrome.action.getBadgeText('+json.dumps({} if target_id is None else {'tabId':target_id})+')')
+        if '--tab-scope' in sys.argv:
+            other_url=f'http://127.0.0.1:{server.server_port}/tests/listen.html?second-tab'
+            other_tab=call('Target.createTarget',{'url':other_url})['targetId']
+            other_page=attach(other_tab)
+            time.sleep(.5)
+            other_id=evaluate(ui,'chrome.tabs.query({active:true,currentWindow:true}).then(t=>t[0].id)')
+            assert other_id != tab_id
+            evaluate(other_page,"document.querySelector('audio').play()")
+            second_wrapper=next(t['targetId'] for t in call('Target.getTargets',{'filter':[{'type':'tab','exclude':False}]})['targetInfos'] if t['url']==other_url)
+            call('Extensions.triggerAction',{'id':extension,'targetId':second_wrapper})
+            second_popup=call('Target.createTarget',{'url':f'chrome-extension://{extension}/popup.html','background':True})['targetId']
+            second_ui=attach(second_popup)
+            # Let the background control page bind to B before foregrounding
+            # it; otherwise it would correctly bind to its own extension tab.
+            for _ in range(50):
+                bound=evaluate(second_ui,"(() => { try { return JSON.parse(document.querySelector('#diagnostics')?.textContent || '{}').tabId; } catch { return null; } })()")
+                if bound == other_id: break
+                time.sleep(.05)
+            else: raise AssertionError(f'Second popup bound to {bound}, expected {other_id}')
+            call('Page.bringToFront',session=second_ui)
+            time.sleep(.6)
+            other_status=command('status',tabId=other_id)
+            assert other_status['mode']=='stopped' and other_status['captureElsewhere'],other_status
+            assert other_status['tabId']==other_id
+            assert not any(key in other_status for key in ['io','inference','sampleRate','requestedFilter']),other_status
+            assert badge_text(tab_id)=='ON'
+            assert badge_text(other_id)==''
+            assert badge_text()==''
+            blocked=evaluate(second_ui,'chrome.runtime.sendMessage('+json.dumps({'target':'audio','type':'spectrum','tabId':other_id})+')')
+            assert blocked=={'available':False},blocked
+            assert evaluate(second_ui,"chrome.runtime.sendMessage({target:'audio',type:'spectrum'})")=={'available':False}
+            other_view=evaluate(second_ui,"({title:document.querySelector('#status').textContent,reason:document.querySelector('#reason').textContent,startDisabled:document.querySelector('#start').disabled,stopDisabled:document.querySelector('#stop').disabled,levels:[...document.querySelectorAll('.level')].map(e=>e.textContent),diagnostics:JSON.parse(document.querySelector('#diagnostics').textContent)})")
+            assert other_view['startDisabled'] and other_view['stopDisabled'],other_view
+            assert all(text=='— dBFS' for text in other_view['levels']),other_view
+            assert 'io' not in other_view['diagnostics'],other_view
+            assert other_view['diagnostics']['tabId']==other_id,other_view
+            evaluate(second_ui,"document.querySelector('#filter').click()")
+            for kind,kwargs in [('mode',{'filter':False}),('stop',{}),('start',{'filter':False})]:
+                result=command(kind,tabId=other_id,**kwargs)
+                assert result['mode']=='stopped' and result['captureElsewhere'],result
+                assert command('status')['mode']=='filtering'
+            assert badge_text(tab_id)=='ON' and badge_text(other_id)==''
+            report['tabScope']={'otherStatus':other_status,'otherPopup':other_view,'otherSpectrum':blocked,'ownerBadge':badge_text(tab_id),'otherBadge':badge_text(other_id),'defaultBadge':badge_text()}
+            import base64
+            call('Emulation.setDeviceMetricsOverride',{'width':440,'height':640,'deviceScaleFactor':2,'mobile':False},second_ui)
+            shot=call('Page.captureScreenshot',{'format':'png','captureBeyondViewport':True},second_ui)
+            (ROOT/'tests/results/popup-other-tab.png').write_bytes(base64.b64decode(shot['data']))
+            call('Target.closeTarget',{'targetId':second_popup})
+            print('Other-tab badge, popup, spectrum and control isolation: PASS',flush=True)
         if '--visualizer' in sys.argv:
             call('Page.bringToFront',session=ui)
             call('Emulation.setDeviceMetricsOverride',{'width':440,'height':600,'deviceScaleFactor':2,'mobile':False},ui)
             time.sleep(.4)
             def spectrum():
-                return evaluate(ui,"chrome.runtime.sendMessage({target:'audio',type:'spectrum'})")
+                return evaluate(ui,'chrome.runtime.sendMessage('+json.dumps({'target':'audio','type':'spectrum','tabId':tab_id})+')')
             for _ in range(20):
                 data=spectrum()
                 if data.get('available'): break
@@ -175,12 +231,28 @@ def main():
         workers_after=[t['targetId'] for t in call('Target.getTargets')['targetInfos'] if t['type']=='service_worker' and extension in t['url']]
         report['workerTargets']={'before':workers_before,'after':workers_after}
         assert workers_before != workers_after, 'Worker restart was not observed'
+        if other_id is not None:
+            assert command('status',tabId=other_id)['mode']=='stopped'
+            assert badge_text(tab_id)=='ON' and badge_text(other_id)=='' and badge_text()==''
+            report['tabScope']['afterWorkerRestart']='Owner session and badge restored; other tab remains stopped'
         report['checks']['passthrough']=command('mode',filter=False)
         assert report['checks']['passthrough']['mode']=='passthrough'
         report['checks']['reenable']=command('mode',filter=True)
         assert report['checks']['reenable']['mode']=='filtering'
         report['checks']['stop']=command('stop')
         assert report['checks']['stop']['mode']=='stopped'
+        if other_id is not None:
+            assert badge_text(tab_id)==''
+            handoff=command('start',tabId=other_id,filter=False)
+            assert handoff['mode']=='passthrough' and handoff['tabId']==other_id,handoff
+            assert badge_text(tab_id)=='' and badge_text(other_id)=='DRY'
+            old_tab=command('status')
+            assert old_tab['mode']=='stopped' and old_tab['captureElsewhere'],old_tab
+            assert command('stop')['mode']=='stopped'
+            assert command('status',tabId=other_id)['mode']=='passthrough'
+            assert command('stop',tabId=other_id)['mode']=='stopped'
+            assert badge_text(other_id)==''
+            report['tabScope']['handoff']='Capture moved to second tab after explicit stop; badges and ownership moved with it'
         report['checks']['restart']=command('start',tabId=tab_id,filter=False)
         assert report['checks']['restart']['mode']=='passthrough',report['checks']['restart']
         offscreen = next(t for t in call('Target.getTargets')['targetInfos'] if t['url']==f'chrome-extension://{extension}/offscreen.html')
@@ -199,7 +271,7 @@ def main():
         time.sleep(1)
         report['checks']['tabClosure']=command('status')
         assert report['checks']['tabClosure']['mode'] in ['stopped','error'],report['checks']['tabClosure']
-        filename='youtube.json' if youtube else 'visualizer-extension.json' if '--visualizer' in sys.argv else 'extension.json'
+        filename='youtube.json' if youtube else 'tab-scope-extension.json' if '--tab-scope' in sys.argv else 'visualizer-extension.json' if '--visualizer' in sys.argv else 'extension.json'
         (ROOT/'tests/results'/filename).write_text(json.dumps(report,indent=2)+'\n')
         print('Capture / filtering / passthrough / stop / restart / tab closure: PASS',flush=True)
     finally:
@@ -210,5 +282,8 @@ def main():
         try: proc.wait(timeout=5)
         except subprocess.TimeoutExpired: proc.terminate()
         server.shutdown()
+        # Delete only this run's verified workspace-local temporary profile.
+        if profile.resolve().parent == profile_root.resolve():
+            shutil.rmtree(profile,ignore_errors=True)
 
 if __name__=='__main__': main()

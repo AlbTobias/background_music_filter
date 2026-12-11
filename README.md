@@ -15,10 +15,10 @@ python tools/build.py
 1. Open `chrome://extensions/` in desktop Chrome 116 or newer.
 2. Enable **Developer mode**, click **Load unpacked**, and choose this repository's **dist** folder.
 3. Pin **Dialogue Focus** to the toolbar. Play a YouTube video, open the toolbar popup, and click **Start on this tab**.
-4. **ON / Filtering** means the local model is active. **DRY / Passthrough** means original captured audio is playing. Read the explanation in the popup if filtering is unavailable.
+4. **ON / Filtering** means the local model is active on this tab. **DRY / Passthrough** means its original captured audio is playing. Badges are shown only on the captured tab. Read the explanation in the popup if filtering is unavailable.
 5. Turn **Dialogue focus** off to compare captured passthrough. **Stop** releases the stream and audio context and restores normal site audio. Start again to retry a failed model or an overloaded worker.
 
-Starting on another tab while a capture exists reports the existing session. Stop it before changing tabs. Start capture on a normal website; Chrome internal pages and protected media may disallow capture. Changing the checkbox while stopped sets the next session's mode. Diagnostics include the captured tab ID, sample rate, buffering, inference timings and missed deadlines.
+Each toolbar popup is scoped to the tab it opens on. Other tabs show no active badge, no audio curves and no diagnostics from the captured tab. Because this MVP captures one tab at a time, their Start button explains that another tab is active; return to that tab and stop capture before starting on a different one. Controls on another tab cannot stop or change the current capture. Start capture on a normal website; Chrome internal pages and protected media may disallow capture. Changing the checkbox while stopped sets the next session's mode in that popup. Diagnostics include the captured tab ID, sample rate, buffering, inference timings and missed deadlines.
 
 ## Live audio graph (v0.2.1)
 
@@ -79,6 +79,7 @@ python tools/extension_check.py --model-failure
 python tools/extension_check.py --youtube
 python tools/browser_check.py --visualizer-only
 python tools/extension_check.py --visualizer
+python tools/extension_check.py --visualizer --tab-scope
 ```
 
 `CHROME_PATH` overrides the default Windows Chrome path. Browser checks create hidden headless Chrome processes with isolated profiles inside this workspace. They do not touch your regular profile. Extension automation uses experimental CDP extension controls available in the tested Chrome 157; those test controls are not required for normal use on Chrome 116+. Browser automation writes raw results and matched listening WAVs under `tests/results/`; generated files and test profiles are ignored by Git.

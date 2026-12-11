@@ -4,10 +4,11 @@ let session = null;
 let state = { mode: "stopped" };
 const publish = (patch) => {
   state = { ...state, ...patch };
-  chrome.runtime.sendMessage({ target: "badge", state }).catch(() => {});
+  chrome.runtime.sendMessage({ target: "badge" }).catch(() => {});
 };
 async function stop(reason) {
   const s = session;
+  const tabId = s?.tabId ?? state.tabId;
   session = null;
   if (s) {
     clearInterval(s.watchdog);
@@ -18,7 +19,11 @@ async function stop(reason) {
     s.stream?.getTracks().forEach((track) => track.stop());
     await s.context?.close().catch(() => {});
   }
-  state = { mode: reason ? "error" : "stopped", ...(reason ? { reason } : {}) };
+  state = {
+    mode: reason ? "error" : "stopped",
+    ...(Number.isInteger(tabId) ? { tabId } : {}),
+    ...(reason ? { reason } : {}),
+  };
   publish({});
 }
 function bypass(s, reason) {
@@ -126,7 +131,11 @@ async function initModel(s) {
 }
 async function start(message) {
   await stop();
-  const s = { wantFilter: message.filter, lastHeartbeat: performance.now() };
+  const s = {
+    tabId: message.tabId,
+    wantFilter: message.filter,
+    lastHeartbeat: performance.now(),
+  };
   session = s;
   state = {
     mode: "starting",
@@ -234,17 +243,22 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   }
   if (message.type === "spectrum") {
     const s = session;
-    if (!s?.source || !["filtering", "passthrough"].includes(state.mode)) {
+    if (
+      !s?.source ||
+      message.tabId !== state.tabId ||
+      !["filtering", "passthrough"].includes(state.mode)
+    ) {
       reply({ available: false });
       return;
     }
     try {
       s.monitor ??= new SpectrumMonitor(s.context, s.source, s.dry, s.wet);
-      reply(
-        s.monitor.snapshot(
+      reply({
+        tabId: state.tabId,
+        ...s.monitor.snapshot(
           state.mode === "filtering" ? state.addedBufferMs / 1000 : 0,
         ),
-      );
+      });
     } catch {
       // A display failure must not interrupt audio playback.
       reply({ available: false });
@@ -254,6 +268,9 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   queue = queue
     .then(async () => {
       if (message.type === "start") return start(message);
+      if (message.tabId !== state.tabId) {
+        return { mode: "stopped", tabId: message.tabId };
+      }
       if (message.type === "stop") {
         await stop();
         return state;

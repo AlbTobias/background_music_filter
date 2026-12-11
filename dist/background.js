@@ -1,6 +1,16 @@
-// The offscreen document is the authority; service-worker suspension loses no session.
+// The offscreen document owns the one capture session across worker restarts.
 let commands = Promise.resolve();
+let badgedTabId = null;
 const offscreenURL = chrome.runtime.getURL("offscreen.html");
+const validTab = (tabId) => Number.isInteger(tabId) && tabId >= 0;
+const capturing = (state) =>
+  ["starting", "filtering", "passthrough"].includes(state.mode);
+
+function enqueue(task) {
+  const next = commands.then(task);
+  commands = next.catch(() => {});
+  return next;
+}
 async function exists() {
   return (
     (
@@ -14,43 +24,81 @@ async function exists() {
 async function call(type, data = {}) {
   return chrome.runtime.sendMessage({ target: "audio", type, ...data });
 }
+async function currentState() {
+  return (await exists()) ? call("status") : { mode: "stopped" };
+}
+function forTab(state, tabId) {
+  if (state.tabId === tabId) return state;
+  // Never send another tab's engine diagnostics or audio levels to this popup.
+  return {
+    mode: "stopped",
+    tabId,
+    ...(capturing(state)
+      ? {
+          captureElsewhere: true,
+          reason: "Another tab is being processed. Stop capture there first.",
+        }
+      : {}),
+  };
+}
+async function clearBadge(tabId) {
+  if (validTab(tabId)) {
+    // Closing a tab removes its action settings and may race this cleanup.
+    await chrome.action.setBadgeText({ tabId, text: "" }).catch(() => {});
+  }
+}
 async function badge(state) {
-  const label =
-    {
-      filtering: "ON",
-      passthrough: "DRY",
-      starting: "…",
-      stopped: "",
-      error: "!",
-    }[state.mode] || "";
-  await chrome.action.setBadgeText({ text: label });
+  // Clear the old extension-wide default, including badges set by older builds.
+  await chrome.action.setBadgeText({ text: "" });
+  if (badgedTabId !== state.tabId) await clearBadge(badgedTabId);
+  const text = {
+    filtering: "ON",
+    passthrough: "DRY",
+    starting: "…",
+    stopped: "",
+    error: "!",
+  }[state.mode] || "";
+  badgedTabId = validTab(state.tabId) && text ? state.tabId : null;
+  if (!validTab(state.tabId)) return;
+  await chrome.action.setBadgeText({ tabId: state.tabId, text }).catch(() => {});
   await chrome.action.setBadgeBackgroundColor({
+    tabId: state.tabId,
     color: state.mode === "filtering" ? "#207660" : "#805c28",
-  });
+  }).catch(() => {});
 }
 async function handle(message) {
+  const { tabId } = message;
+  if (!validTab(tabId)) {
+    return { mode: "error", reason: "Open the extension on a browser tab." };
+  }
+  const state = await currentState();
   if (message.type === "status") {
-    const state = (await exists()) ? await call("status") : { mode: "stopped" };
     await badge(state);
-    return state;
+    if (state.tabId !== tabId) await clearBadge(tabId);
+    return forTab(state, tabId);
+  }
+  // Controls on another tab cannot stop or change the current capture.
+  if (message.type !== "start" && state.tabId !== tabId) {
+    return forTab(state, tabId);
   }
   if (message.type === "stop") {
     if (await exists()) {
-      await call("stop");
+      await call("stop", { tabId });
       await chrome.offscreen.closeDocument();
     }
-    await badge({ mode: "stopped" });
-    return { mode: "stopped" };
+    await badge({ mode: "stopped", tabId });
+    return { mode: "stopped", tabId };
   }
-  if (message.type === "mode")
-    return (await exists())
-      ? call("mode", { filter: message.filter })
-      : { mode: "stopped" };
+  if (message.type === "mode") {
+    const next = (await exists())
+      ? await call("mode", { tabId, filter: message.filter })
+      : { mode: "stopped", tabId };
+    await badge(next);
+    return forTab(next, tabId);
+  }
   if (message.type === "start") {
-    if (await exists()) {
-      const state = await call("status");
-      if (state.mode !== "stopped" && state.mode !== "error") return state;
-    } else {
+    if (capturing(state)) return forTab(state, tabId);
+    if (!(await exists())) {
       await chrome.offscreen.createDocument({
         url: "offscreen.html",
         reasons: ["USER_MEDIA", "AUDIO_PLAYBACK"],
@@ -59,23 +107,23 @@ async function handle(message) {
       });
     }
     try {
-      // Called only in response to the toolbar popup's Start button gesture.
+      // Only a toolbar Start gesture requests a capture; changing tabs does not.
       const streamId = await chrome.tabCapture.getMediaStreamId({
-        targetTabId: message.tabId,
+        targetTabId: tabId,
       });
-      const state = await call("start", {
+      const next = await call("start", {
         streamId,
-        tabId: message.tabId,
+        tabId,
         filter: message.filter !== false,
       });
-      await badge(state);
-      return state;
+      await badge(next);
+      return next;
     } catch (error) {
-      await call("stop").catch(() => {});
+      await call("stop", { tabId }).catch(() => {});
       await chrome.offscreen.closeDocument().catch(() => {});
-      const state = { mode: "error", reason: error.message };
-      await badge(state);
-      return state;
+      const next = { mode: "error", tabId, reason: error.message };
+      await badge(next);
+      return next;
     }
   }
   throw new Error("Unknown command");
@@ -83,25 +131,25 @@ async function handle(message) {
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.id !== chrome.runtime.id) return;
   if (message.target === "badge") {
-    badge(message.state).catch(console.error);
+    // Serialize updates and read the authoritative state, so a late health
+    // notification cannot turn a stopped tab's badge back on.
+    enqueue(async () => badge(await currentState())).catch(console.error);
     return;
   }
   if (message.target !== "background") return;
-  const next = commands.then(() => handle(message));
-  commands = next.catch(() => {});
-  next.then(reply, (error) => reply({ mode: "error", reason: error.message }));
+  enqueue(() => handle(message)).then(reply, (error) =>
+    reply({ mode: "error", tabId: message.tabId, reason: error.message }),
+  );
   return true;
 });
 chrome.tabs.onRemoved.addListener((tabId) => {
-  commands = commands
-    .then(async () => {
-      if ((await exists()) && (await call("status")).tabId === tabId) {
-        await call("stop");
-        await chrome.offscreen.closeDocument();
-        await badge({ mode: "stopped" });
-      }
-    })
-    .catch(console.error);
+  enqueue(async () => {
+    if ((await exists()) && (await call("status")).tabId === tabId) {
+      await call("stop", { tabId });
+      await chrome.offscreen.closeDocument();
+      await badge({ mode: "stopped", tabId });
+    }
+  }).catch(console.error);
 });
-// Track 'ended' in the offscreen document handles capture loss. Do not stop a
-// new session in response to a delayed onStatusChanged event from an old one.
+// Reconcile the default and captured-tab badge when this worker starts or wakes.
+enqueue(async () => badge(await currentState())).catch(console.error);

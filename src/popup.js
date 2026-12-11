@@ -3,8 +3,14 @@ let state = {},
   busy = false,
   visualizing = false,
   paused = false;
+let viewTabId = null;
 const send = (type, data = {}) =>
-  chrome.runtime.sendMessage({ target: "background", type, ...data });
+  chrome.runtime.sendMessage({
+    target: "background",
+    type,
+    tabId: viewTabId,
+    ...data,
+  });
 const active = () =>
   ["filtering", "passthrough", "starting"].includes(state.mode);
 const labels = {
@@ -24,12 +30,15 @@ function render(next) {
   document.body.dataset.mode = state.mode || "stopped";
   if ($("status").textContent !== title) $("status").textContent = title;
   $("mode-tag").textContent = tag;
-  $("start-label").textContent = button;
+  $("start-label").textContent = state.captureElsewhere
+    ? "Active in another tab"
+    : button;
   $("reason").textContent =
     state.reason || "Play a video, then bring the conversation forward.";
   if (!busy && state.requestedFilter !== undefined)
     $("filter").checked = state.requestedFilter;
-  $("start").disabled = busy || active();
+  $("start").disabled =
+    busy || active() || state.captureElsewhere || viewTabId === null;
   $("stop").disabled = busy || !active();
   $("filter").disabled = busy;
   $("pause-viz").disabled = !active();
@@ -50,7 +59,11 @@ function render(next) {
     $("pause-viz").setAttribute("aria-label", "Pause visualizer");
     $("pause-viz").textContent = "Pause view";
     drawSpectra(null);
-    setVizStatus("START CAPTURE TO SEE AUDIO");
+    setVizStatus(
+      state.captureElsewhere
+        ? "NO CAPTURE ON THIS TAB"
+        : "START CAPTURE TO SEE AUDIO",
+    );
   }
 }
 async function command(type, data) {
@@ -66,11 +79,13 @@ async function command(type, data) {
   }
 }
 $("start").onclick = async () => {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  await command("start", { tabId: tab.id, filter: $("filter").checked });
+  await command("start", { filter: $("filter").checked });
 };
 $("stop").onclick = () => command("stop");
-$("filter").onchange = () => command("mode", { filter: $("filter").checked });
+$("filter").onchange = () => {
+  // While stopped, this is only the local preference for the next Start.
+  if (active()) void command("mode", { filter: $("filter").checked });
+};
 $("copy").onclick = async () => {
   try {
     await navigator.clipboard.writeText($("diagnostics").textContent);
@@ -195,9 +210,10 @@ async function refreshSpectrum() {
     const data = await chrome.runtime.sendMessage({
       target: "audio",
       type: "spectrum",
+      tabId: viewTabId,
     });
     if (!active() || paused) return;
-    if (!data?.available) {
+    if (!data?.available || data.tabId !== viewTabId) {
       setVizStatus(data?.settling ? "ALIGNING AUDIO…" : "WAITING FOR AUDIO");
       return;
     }
@@ -214,13 +230,24 @@ async function refreshSpectrum() {
   }
 }
 async function refresh() {
-  if (!busy) {
+  if (!busy && viewTabId !== null) {
     try {
       render(await send("status"));
     } catch {}
   }
 }
 drawSpectra(null);
-void refresh();
+render({ mode: "stopped" });
+// Bind this popup to the tab it was opened from, including its window.
+void (async () => {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!Number.isInteger(tab?.id)) throw new Error("No browser tab is selected.");
+    viewTabId = tab.id;
+    await refresh();
+  } catch (error) {
+    render({ mode: "error", reason: error.message });
+  }
+})();
 setInterval(refresh, 1000);
 setInterval(refreshSpectrum, 80);
