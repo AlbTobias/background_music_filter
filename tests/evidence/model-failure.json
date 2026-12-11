@@ -1,0 +1,25 @@
+{
+  "chrome": {
+    "Browser": "Chrome/157.0.8103.51",
+    "File-Path-Style": "windows",
+    "Protocol-Version": "1.3",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "V8-Version": "15.7.112.23",
+    "WebKit-Version": "537.36 (@653674df293788cf4932c40d914e9e15b41a2d31)"
+  },
+  "checks": {
+    "capture": {
+      "mode": "passthrough",
+      "tabId": 815732463,
+      "requestedFilter": true,
+      "reason": "Filtering unavailable: Failed to fetch",
+      "sampleRate": 48000,
+      "baseLatencyMs": 10,
+      "outputLatencyMs": 0,
+      "addedBufferMs": 0
+    },
+    "stop": {
+      "mode": "stopped"
+    }
+  }
+}

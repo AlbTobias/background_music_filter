@@ -1,0 +1,858 @@
+{
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 16,
+    "sampleRate": 48000,
+    "baseLatency": 0.01,
+    "outputLatency": 0
+  },
+  "buffer": {
+    "inputPeak": 3000,
+    "outputPeak": 4440,
+    "delaySamples": 1440,
+    "amplitude": 0.699999988079071,
+    "pending": 0,
+    "results": 2
+  },
+  "qualityTiming": [
+    {
+      "name": "clean",
+      "frames": 694,
+      "p50Ms": 0.09999999403953552,
+      "p95Ms": 0.20000001788139343,
+      "maxMs": 0.8999999761581421,
+      "meanMs": 0.1194524495763119
+    },
+    {
+      "name": "quiet",
+      "frames": 694,
+      "p50Ms": 0.09999999403953552,
+      "p95Ms": 0.20000001788139343,
+      "maxMs": 0.4000000059604645,
+      "meanMs": 0.12982708937153006
+    },
+    {
+      "name": "loud",
+      "frames": 694,
+      "p50Ms": 0.09999999403953552,
+      "p95Ms": 0.20000001788139343,
+      "maxMs": 0.3999999761581421,
+      "meanMs": 0.1194524495763119
+    },
+    {
+      "name": "vocals",
+      "frames": 694,
+      "p50Ms": 0.09999999403953552,
+      "p95Ms": 0.20000001788139343,
+      "maxMs": 0.29999998211860657,
+      "meanMs": 0.1194524495763119
+    }
+  ],
+  "live": {
+    "health": [
+      {
+        "type": "health",
+        "frames": 24064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 48000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 72064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 96000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 120064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 144000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 168064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 192000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 216064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 240000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 264064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 288000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 312064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 336000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 360064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 384000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 408064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 432000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 456064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 480000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 504064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 528000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 552064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 576000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 600064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 624000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 648064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 672000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 696064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 720000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 744064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 768000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 792064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 816000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 840064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 864000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 888064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 912000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 936064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 960000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 984064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1008000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1032064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1056000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1080064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1104000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1128064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1152000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1176064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1200000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1224064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1248000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1272064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1296000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1320064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1344000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1368064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1392000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1416064,
+        "misses": 0,
+        "late": 0,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 1440000,
+        "misses": 0,
+        "late": 0,
+        "pending": 2,
+        "peakPending": 2,
+        "bufferMs": 30
+      }
+    ],
+    "messages": [
+      {
+        "type": "ready"
+      },
+      {
+        "type": "timing",
+        "frames": 100,
+        "meanMs": 0.1690000033378601,
+        "maxMs": 0.30000001192092896,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 200,
+        "meanMs": 0.1630000014603138,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 300,
+        "meanMs": 0.16833333532015482,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 400,
+        "meanMs": 0.1667500016093254,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 500,
+        "meanMs": 0.1672000007033348,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 600,
+        "meanMs": 0.16716666663686433,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 700,
+        "meanMs": 0.16671428510120936,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.20000001788139343
+      },
+      {
+        "type": "timing",
+        "frames": 800,
+        "meanMs": 0.16699999891221523,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 900,
+        "meanMs": 0.1665555539727211,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.20000001788139343
+      },
+      {
+        "type": "timing",
+        "frames": 1000,
+        "meanMs": 0.16799999803304672,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 1100,
+        "meanMs": 0.1692727250673554,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 1200,
+        "meanMs": 0.16983333058655262,
+        "maxMs": 0.5,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 1300,
+        "meanMs": 0.17230768932746007,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 1400,
+        "meanMs": 0.1736428540306432,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 1500,
+        "meanMs": 0.17499999690055848,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 1600,
+        "meanMs": 0.1750624969229102,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 1700,
+        "meanMs": 0.1753529383329784,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 1800,
+        "meanMs": 0.17533333097894988,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 1900,
+        "meanMs": 0.17521052438961832,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 2000,
+        "meanMs": 0.1752999985665083,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 2100,
+        "meanMs": 0.17495237993342536,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 2200,
+        "meanMs": 0.17486363576217132,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 2300,
+        "meanMs": 0.17526086909615476,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 2400,
+        "meanMs": 0.1752499995753169,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 2500,
+        "meanMs": 0.17451999942064286,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.30000001192092896
+      },
+      {
+        "type": "timing",
+        "frames": 2600,
+        "meanMs": 0.17411538384281672,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 2700,
+        "meanMs": 0.1739999990661939,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 2800,
+        "meanMs": 0.1734642845711538,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 2900,
+        "meanMs": 0.1731379296553546,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.29999998211860657
+      },
+      {
+        "type": "timing",
+        "frames": 3000,
+        "meanMs": 0.1729666650891304,
+        "maxMs": 0.6000000238418579,
+        "recentP95Ms": 0.20000001788139343
+      }
+    ]
+  },
+  "overload": {
+    "health": [
+      {
+        "type": "overload"
+      },
+      {
+        "type": "health",
+        "frames": 24064,
+        "misses": 3,
+        "late": 0,
+        "pending": 3,
+        "peakPending": 3,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 48000,
+        "misses": 3,
+        "late": 0,
+        "pending": 3,
+        "peakPending": 3,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 72064,
+        "misses": 3,
+        "late": 0,
+        "pending": 3,
+        "peakPending": 3,
+        "bufferMs": 30
+      },
+      {
+        "type": "health",
+        "frames": 96000,
+        "misses": 3,
+        "late": 0,
+        "pending": 3,
+        "peakPending": 3,
+        "bufferMs": 30
+      }
+    ],
+    "messages": [
+      {
+        "type": "ready"
+      }
+    ]
+  }
+}

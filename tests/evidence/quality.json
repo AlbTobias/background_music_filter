@@ -1,0 +1,48 @@
+{
+  "modelDelaySamples": 480,
+  "modelDelayMs": 10.0,
+  "speechActiveSeconds": 4.04,
+  "method": "Least-squares projections onto known speech and background on speech-active samples. Music remaining is normalized to fitted dialogue gain; residual includes model artifacts. Nonlinear-model projection is an estimate, not isolated output stems.",
+  "cases": [
+    {
+      "name": "clean",
+      "speechGain": 0.9953244586502646,
+      "musicGain": 0.0,
+      "musicRemainingDbAtMatchedDialogue": null,
+      "inputSiSdrDb": 272.8147495042408,
+      "processedSiSdrDb": 23.083337646347143,
+      "artifactToDialogueDb": -23.083337646347143,
+      "matchedClippedSamples": 0
+    },
+    {
+      "name": "quiet",
+      "speechGain": 0.9765080130428352,
+      "musicGain": 0.45664876196213633,
+      "musicRemainingDbAtMatchedDialogue": -6.601870536498105,
+      "inputSiSdrDb": 9.974791735623722,
+      "processedSiSdrDb": 13.777514732850669,
+      "artifactToDialogueDb": -17.006683101759553,
+      "matchedClippedSamples": 0
+    },
+    {
+      "name": "loud",
+      "speechGain": 0.96082932083905,
+      "musicGain": 0.4442129521139871,
+      "musicRemainingDbAtMatchedDialogue": -6.701100605823465,
+      "inputSiSdrDb": 0.9700329098802272,
+      "processedSiSdrDb": 5.8472153772163065,
+      "artifactToDialogueDb": -10.475555420379042,
+      "matchedClippedSamples": 0
+    },
+    {
+      "name": "vocals",
+      "speechGain": 0.8305475219656722,
+      "musicGain": 0.546043329019675,
+      "musicRemainingDbAtMatchedDialogue": -3.6427476215933092,
+      "inputSiSdrDb": 1.1740834330883336,
+      "processedSiSdrDb": 2.5787551604067582,
+      "artifactToDialogueDb": -6.530457411794048,
+      "matchedClippedSamples": 11
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "rnnoise.js": {
+    "url": "https://raw.githubusercontent.com/jitsi/rnnoise-wasm/cb529a59a8478fe604e57986fc96afdaecfa6fb7/dist/rnnoise.js",
+    "sha256": "83a86f528a0f4d5c61a84be40dac9f15e5d114f24971bd5953f7f21879bc9bdf",
+    "bytes": 12265
+  },
+  "rnnoise.wasm": {
+    "url": "https://raw.githubusercontent.com/jitsi/rnnoise-wasm/cb529a59a8478fe604e57986fc96afdaecfa6fb7/dist/rnnoise.wasm",
+    "sha256": "677147b9248aedc0a00de79dc090d1ecead37c08c8bb773a790da16109d2c487",
+    "bytes": 112141
+  },
+  "LICENSE-JITSI": {
+    "url": "https://raw.githubusercontent.com/jitsi/rnnoise-wasm/cb529a59a8478fe604e57986fc96afdaecfa6fb7/LICENSE",
+    "sha256": "4646d0ab74a05730f8b3b12b6376ddccb7f0905ee5b69265b3d873b97ace3e94",
+    "bytes": 12588
+  },
+  "LICENSE-RNNOISE": {
+    "url": "https://raw.githubusercontent.com/xiph/rnnoise/9acc1e5a633e0961a5895a73204df24744f199b6/COPYING",
+    "sha256": "e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa",
+    "bytes": 1581
+  },
+  "model-source.c": {
+    "url": "https://raw.githubusercontent.com/xiph/rnnoise/9acc1e5a633e0961a5895a73204df24744f199b6/src/rnn_data.c",
+    "sha256": "7b90ed18f065a34597d80b4c00e140a7c5eb6380ef8c9c6bf265384c944ae708",
+    "bytes": 425119
+  },
+  "rnnoise-source.c": {
+    "url": "https://raw.githubusercontent.com/xiph/rnnoise/9acc1e5a633e0961a5895a73204df24744f199b6/src/denoise.c",
+    "sha256": "146facb96267f3d17da3d7f881778089599334fba6220bb68662c0f135235fc5",
+    "bytes": 18203
+  }
+}

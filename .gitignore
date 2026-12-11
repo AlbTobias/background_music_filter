@@ -1,0 +1,5 @@
+__pycache__/
+.test-profile/
+.test-browser/
+tests/generated/
+tests/results/

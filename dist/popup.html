@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dialogue Focus</title><link rel="stylesheet" href="popup.css"></head>
+<body data-mode="stopped">
+  <header class="header">
+    <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4m4-8v12m4-15v18m4-15v12m4-8v4"/></svg></div>
+    <div class="brand"><h1>Dialogue Focus<span class="brand-dot">.</span></h1><span>LESS MUSIC. MORE CONVERSATION.</span></div>
+    <span class="local-badge"><span></span> ON DEVICE</span>
+  </header>
+  <main>
+    <section class="session-card" aria-label="Capture controls">
+      <div class="session-heading"><span class="eyebrow">YOUR LISTENING SPACE</span><span id="mode-tag" class="mode-tag">READY</span></div>
+      <div class="session-title"><span class="status-dot" aria-hidden="true"></span><h2 id="status" role="status" aria-live="polite">Ready when you are</h2></div>
+      <p id="reason">Play a video, then bring the conversation forward.</p>
+      <div class="actions">
+        <button id="start" class="primary-button"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.8a1 1 0 0 1 1.5-.86l9 5.2a1 1 0 0 1 0 1.72l-9 5.2A1 1 0 0 1 6 14.2z"/></svg><span id="start-label">Start on this tab</span></button>
+        <button id="stop" class="stop-button" disabled><span aria-hidden="true" class="stop-icon"></span> Stop</button>
+      </div>
+      <div class="focus-control">
+        <label class="switch-label" for="filter"><span class="control-copy"><strong>Dialogue focus <span class="beta">BETA</span></strong><span>Reduce music while people speak</span></span><span class="switch"><input type="checkbox" id="filter" checked><span class="switch-track"></span></span></label>
+      </div>
+    </section>
+    <section class="visualizer" aria-labelledby="visualizer-title">
+      <div class="section-heading"><h2 id="visualizer-title">See what changes</h2><button id="pause-viz" class="text-button" aria-pressed="false" aria-label="Pause visualizer">Pause view</button></div>
+      <div class="scope-meta"><span id="viz-status"><span class="live-dot"></span> WAITING FOR AUDIO</span><span>MONO · SHARED SCALE</span></div>
+      <figure class="spectrum-panel">
+        <figcaption class="spectrum-legend">
+          <span class="legend-item input"><span><i></i>Input</span><span class="level" id="input-level" title="Overall mono RMS level">— dBFS</span></span>
+          <span class="legend-item output"><span><i></i>Output</span><span class="level" id="output-level" title="Overall mono RMS level">— dBFS</span></span>
+          <span class="legend-item difference"><span><i></i>Removed / changed</span><span class="level" id="difference-level" title="Overall mono RMS level">— dBFS</span></span>
+        </figcaption>
+        <canvas id="spectrum" width="768" height="280" role="img" aria-label="Overlaid frequency spectra: blue input, green output, dashed amber removed or changed audio. Logarithmic frequency axis from 50 Hz to 16 kHz; vertical axis from 0 to minus 84 dBFS in 12 dB steps."></canvas>
+      </figure>
+      <p class="difference-note">Reduced music + voice changes. Not an isolated music track.</p>
+    </section>
+    <details class="about"><summary>How to read this</summary><p>The three lines share one graph. Low frequencies sit on the left; high frequencies on the right. The vertical axis shows spectral level in dBFS, from 0 to −84 in 12 dB steps. The legend readouts show overall mono RMS levels.</p><p>Blue is input, green is output, and dashed amber is removed or changed audio. The input is time-aligned with playback before subtraction. In passthrough, the input and output lines overlap and the difference should be near silent.</p><p>This is an estimate of changed audio, not an isolated music track. RNNoise can also alter speech, and singing may remain.</p></details>
+    <details class="diagnostics"><summary>Session diagnostics<span id="health-label">Not capturing</span></summary><pre id="diagnostics"></pre><button id="copy" class="text-button">Copy diagnostics</button><p>Buffer and latency estimates are diagnostics. Physical lip sync still needs measurement.</p></details>
+  </main>
+  <footer><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5 7V4a3 3 0 0 1 6 0v3"/></svg>Your audio stays on this device.<span>v0.2</span></footer>
+  <script type="module" src="popup.js"></script>
+</body></html>

@@ -1,0 +1,186 @@
+{
+  "chrome": {
+    "Browser": "Chrome/157.0.8103.51",
+    "File-Path-Style": "windows",
+    "Protocol-Version": "1.3",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "V8-Version": "15.7.112.23",
+    "WebKit-Version": "537.36 (@653674df293788cf4932c40d914e9e15b41a2d31)"
+  },
+  "source": "http://127.0.0.1:51105/tests/listen.html",
+  "playbackStart": {
+    "time": 0,
+    "readyState": 4,
+    "paused": false,
+    "title": "Dialogue Focus listening & sync checks"
+  },
+  "checks": {
+    "capture": {
+      "mode": "filtering",
+      "tabId": 815732955,
+      "requestedFilter": true,
+      "reason": "Experimental RNNoise; vocals may remain",
+      "sampleRate": 48000,
+      "baseLatencyMs": 10,
+      "outputLatencyMs": 0,
+      "addedBufferMs": 30
+    },
+    "running": {
+      "mode": "filtering",
+      "tabId": 815732955,
+      "requestedFilter": true,
+      "reason": "Experimental RNNoise; vocals may remain",
+      "sampleRate": 48000,
+      "baseLatencyMs": 10,
+      "outputLatencyMs": 0,
+      "addedBufferMs": 30,
+      "io": {
+        "type": "health",
+        "frames": 240000,
+        "misses": 0,
+        "late": 1,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30,
+        "inputRms": 0.09726706375376916
+      },
+      "inference": {
+        "type": "timing",
+        "frames": 500,
+        "meanMs": 0.17640000122785568,
+        "maxMs": 1.0999999940395355,
+        "recentP95Ms": 0.20000001788139343
+      }
+    },
+    "serviceWorkerRestart": {
+      "mode": "filtering",
+      "tabId": 815732955,
+      "requestedFilter": true,
+      "reason": "Experimental RNNoise; vocals may remain",
+      "sampleRate": 48000,
+      "baseLatencyMs": 10,
+      "outputLatencyMs": 0,
+      "addedBufferMs": 30,
+      "io": {
+        "type": "health",
+        "frames": 240000,
+        "misses": 0,
+        "late": 1,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30,
+        "inputRms": 0.09726706375376916
+      },
+      "inference": {
+        "type": "timing",
+        "frames": 500,
+        "meanMs": 0.17640000122785568,
+        "maxMs": 1.0999999940395355,
+        "recentP95Ms": 0.20000001788139343
+      }
+    },
+    "passthrough": {
+      "mode": "passthrough",
+      "tabId": 815732955,
+      "requestedFilter": false,
+      "reason": "Passthrough selected",
+      "sampleRate": 48000,
+      "baseLatencyMs": 10,
+      "outputLatencyMs": 0,
+      "addedBufferMs": 0,
+      "io": {
+        "type": "health",
+        "frames": 240000,
+        "misses": 0,
+        "late": 1,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30,
+        "inputRms": 0.09726706375376916
+      },
+      "inference": {
+        "type": "timing",
+        "frames": 500,
+        "meanMs": 0.17640000122785568,
+        "maxMs": 1.0999999940395355,
+        "recentP95Ms": 0.20000001788139343
+      }
+    },
+    "reenable": {
+      "mode": "filtering",
+      "tabId": 815732955,
+      "requestedFilter": true,
+      "reason": "Experimental RNNoise; vocals may remain",
+      "sampleRate": 48000,
+      "baseLatencyMs": 10,
+      "outputLatencyMs": 0,
+      "addedBufferMs": 30,
+      "io": {
+        "type": "health",
+        "frames": 240000,
+        "misses": 0,
+        "late": 1,
+        "pending": 1,
+        "peakPending": 2,
+        "bufferMs": 30,
+        "inputRms": 0.09726706375376916
+      },
+      "inference": {
+        "type": "timing",
+        "frames": 500,
+        "meanMs": 0.17640000122785568,
+        "maxMs": 1.0999999940395355,
+        "recentP95Ms": 0.20000001788139343
+      }
+    },
+    "stop": {
+      "mode": "stopped"
+    },
+    "restart": {
+      "mode": "passthrough",
+      "tabId": 815732955,
+      "requestedFilter": false,
+      "reason": "Passthrough selected",
+      "sampleRate": 48000,
+      "baseLatencyMs": 10,
+      "outputLatencyMs": 0,
+      "addedBufferMs": 0
+    },
+    "outputSuspension": {
+      "mode": "error",
+      "reason": "Audio context suspended; capture released"
+    },
+    "invalidCapture": {
+      "mode": "error",
+      "reason": "Invalid tab specified."
+    },
+    "restartAfterFailure": {
+      "mode": "passthrough",
+      "tabId": 815732955,
+      "requestedFilter": false,
+      "reason": "Passthrough selected",
+      "sampleRate": 48000,
+      "baseLatencyMs": 10,
+      "outputLatencyMs": 0,
+      "addedBufferMs": 0
+    },
+    "tabClosure": {
+      "mode": "error",
+      "reason": "Capture ended; normal tab playback restored"
+    }
+  },
+  "playbackAfter": {
+    "time": 5.969235,
+    "readyState": 4,
+    "paused": false,
+    "title": "Dialogue Focus listening & sync checks"
+  },
+  "workerTargets": {
+    "before": [
+      "C7D632CF1B49D5D659E079DF140C920D"
+    ],
+    "after": [
+      "05D9E649EDFBE7E008A733E5962D0691"
+    ]
+  }
+}
