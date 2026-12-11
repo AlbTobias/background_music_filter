@@ -1,11 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dialogue Focus listening &amp; sync checks</title><style>
-body {max-width:850px;margin:40px auto;padding:0 20px;font:16px/1.5 system-ui;background:#12261f;color:#ecf2ed}button,select{font:inherit;padding:8px;margin:6px}canvas{background:#000;width:100%;max-width:640px}audio{width:100%}a{color:#a4dac3}
-</style></head><body><h1>Dialogue Focus listening &amp; sync checks</h1>
-<p>Use the extension toolbar to start capture on this tab. Switch between normal playback (capture stopped), captured passthrough (checkbox off), and filtering (checkbox on).</p>
-<label>Fixture <select id="fixture"><option value="clean">Clean speech</option><option value="quiet">Quiet instrumental</option><option value="loud" selected>Loud instrumental</option><option value="vocals">Synthetic vowel vocals proxy</option></select></label>
-<label>File <select id="version"><option value="original">Original</option><option value="processed">Processed, dialogue loudness matched</option></select></label>
-<audio controls loop src="generated/loud.wav"></audio><p id="transcript">The long drizzle had begun. Pedestrians had turned up collars and trousers at the bottom.</p>
-<p>Processed files need the browser and analysis checks to have run. To compare these files, stop capture first so the processed file is enhanced only once. Actual sung music and human intelligibility ratings remain separate manual checks.</p>
-<h2>A/V marker</h2><p>Shows a white flash and plays a click plus a spoken syllable from the reference clip every two seconds on the same AudioContext clock. The syllable provides a marker if filtering suppresses the click. Record display and speakers together at high frame rate. A browser-scheduled canvas flash has display uncertainty; compare all modes and report it.</p>
-<button id="marker">Start sync marker</button><button id="end">Stop marker</button><canvas width="640" height="200"></canvas><p id="clock"></p>
-<script type="module" src="listen.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dialogue Focus listening &amp; sync checks</title>
+    <style>
+      body {
+        max-width: 850px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font: 16px/1.5 system-ui;
+        background: #12261f;
+        color: #ecf2ed;
+      }
+      button,
+      select {
+        font: inherit;
+        padding: 8px;
+        margin: 6px;
+      }
+      canvas {
+        background: #000;
+        width: 100%;
+        max-width: 640px;
+      }
+      audio {
+        width: 100%;
+      }
+      a {
+        color: #a4dac3;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dialogue Focus listening &amp; sync checks</h1>
+    <p>
+      Use the extension toolbar to start capture on this tab. Switch between
+      normal playback (capture stopped), captured passthrough (checkbox off),
+      and filtering (checkbox on).
+    </p>
+    <label
+      >Fixture
+      <select id="fixture">
+        <option value="clean">Clean speech</option>
+        <option value="quiet">Quiet instrumental</option>
+        <option value="loud" selected>Loud instrumental</option>
+        <option value="vocals">Synthetic vowel vocals proxy</option>
+      </select></label
+    >
+    <label
+      >File
+      <select id="version">
+        <option value="original">Original</option>
+        <option value="processed">Processed, dialogue loudness matched</option>
+      </select></label
+    >
+    <audio controls loop src="generated/loud.wav"></audio>
+    <p id="transcript">
+      The long drizzle had begun. Pedestrians had turned up collars and trousers
+      at the bottom.
+    </p>
+    <p>
+      Processed files need the browser and analysis checks to have run. To
+      compare these files, stop capture first so the processed file is enhanced
+      only once. Actual sung music and human intelligibility ratings remain
+      separate manual checks.
+    </p>
+    <h2>A/V marker</h2>
+    <p>
+      Shows a white flash and plays a click plus a spoken syllable from the
+      reference clip every two seconds on the same AudioContext clock. The
+      syllable provides a marker if filtering suppresses the click. Record
+      display and speakers together at high frame rate. A browser-scheduled
+      canvas flash has display uncertainty; compare all modes and report it.
+    </p>
+    <button id="marker">Start sync marker</button
+    ><button id="end">Stop marker</button
+    ><canvas width="640" height="200"></canvas>
+    <p id="clock"></p>
+    <script type="module" src="listen.js"></script>
+  </body>
+</html>

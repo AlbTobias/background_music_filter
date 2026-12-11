@@ -5,8 +5,11 @@
   "minimum_chrome_version": "116",
   "description": "Experimental local RNNoise speech enhancement for one captured tab. Music reduction varies by soundtrack.",
   "permissions": ["tabCapture", "offscreen", "activeTab"],
-  "background": {"service_worker": "background.js", "type": "module"},
-  "action": {"default_popup": "popup.html", "default_title": "Dialogue Focus"},
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dialogue Focus"
+  },
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self';"
   }
