@@ -65,7 +65,7 @@ def main():
                 if evaluate(page,"!!document.querySelector('video')"): break
                 time.sleep(.5)
             else:
-                detail = evaluate(page,"({url:location.href,title:document.title,text:document.body.innerText.slice(0,800)})")
+                detail = evaluate(page,"({url:location.href,title:document.title,hasVideo:!!document.querySelector('video')})")
                 (ROOT/'tests/results/youtube.json').write_text(json.dumps({'status':'pending','reason':'YouTube player unavailable in isolated headless environment','page':detail},indent=2)+'\n')
                 print('YouTube check pending:',detail,flush=True)
                 return
@@ -111,10 +111,10 @@ def main():
         if youtube and report['checks']['running']['io']['inputRms'] == 0:
             report['status']='pending'
             report['reason']='YouTube player exists but the captured stream was silent; this is not a playback pass.'
-            report['pageText']=evaluate(page,'document.body.innerText.slice(0,1500)')
+            report['page']=evaluate(page,'({url:location.href,title:document.title})')
             report['checks']['stop']=command('stop')
             (ROOT/'tests/results/youtube.json').write_text(json.dumps(report,indent=2)+'\n')
-            print('YouTube audio check pending:',json.dumps(report['playbackAfter']),json.dumps(report['pageText'][:600]),flush=True)
+            print('YouTube audio check pending:',json.dumps(report['playbackAfter']),flush=True)
             return
         assert report['checks']['running']['io']['inputRms'] > 0, 'No audio reached the worklet'
         other_id = None

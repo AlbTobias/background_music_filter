@@ -98,6 +98,8 @@ Open `http://127.0.0.1:8000/tests/listen.html` in normal desktop Chrome. The ser
 
 ## Files
 
+The original extension source and icons use the project MIT license. Bundled third-party code/model files and the speech test fixture retain their own licenses. See [MODEL.md](MODEL.md#public-repository-review--11-december-2026) for the public-repository review, component licenses and notices to preserve when redistributing.
+
 - `src/`: extension source, including offscreen engine, worklet and inference worker.
 - `vendor/`: pinned upstream runtime, WASM with embedded weights, upstream licenses, model/reference source, download URLs and hashes.
 - `dist/`: ready-to-load unpacked build.

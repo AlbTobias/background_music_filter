@@ -28,5 +28,25 @@
     "url": "https://raw.githubusercontent.com/xiph/rnnoise/9acc1e5a633e0961a5895a73204df24744f199b6/src/denoise.c",
     "sha256": "146facb96267f3d17da3d7f881778089599334fba6220bb68662c0f135235fc5",
     "bytes": 18203
+  },
+  "LICENSE-EMSCRIPTEN": {
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/LICENSE",
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+    "bytes": 5093
+  },
+  "LICENSE-MUSL": {
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/libc/musl/COPYRIGHT",
+    "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "bytes": 6204
+  },
+  "LICENSE-COMPILER-RT": {
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/compiler-rt/LICENSE.TXT",
+    "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+    "bytes": 16708
+  },
+  "NOTICE-RUNTIME.txt": {
+    "source": "Project-maintained attribution summary; upstream source URLs are included in the file.",
+    "sha256": "7112779de5e0a29ad09797a37d4b8eb950b07ad3f67d94ef79293103058c5093",
+    "bytes": 3940
   }
 }

@@ -1,0 +1,85 @@
+Supplemental notices for the precompiled RNNoise runtime
+======================================================
+
+The upstream binary-build recipe at jitsi/rnnoise-wasm commit
+76193e87d99f1ae45b81ba2ba351ea6aa3c56b22 uses emscripten/emsdk:3.1.14:
+https://github.com/jitsi/rnnoise-wasm/blob/76193e87d99f1ae45b81ba2ba351ea6aa3c56b22/Dockerfile
+
+These notices supplement LICENSE-JITSI, LICENSE-RNNOISE and the preserved
+per-file notice in rnnoise-source.c. They do not relicense third-party code
+under the extension's MIT license. The upstream binary has not been rebuilt
+independently; this is a notice bundle based on its published build recipe
+and the Emscripten/emmalloc/musl functions identifiable in the binary.
+
+Emscripten JavaScript runtime and emmalloc
+----------------------------------------
+Copyright (c) 2010-2014 Emscripten authors, see upstream AUTHORS file.
+Copyright 2018 The Emscripten Authors. All rights reserved.
+
+Available under the MIT license or University of Illinois/NCSA license.
+The MIT option is used for this distribution. Both upstream license texts,
+including the upstream Node.js notice, are retained in LICENSE-EMSCRIPTEN.
+https://github.com/emscripten-core/emscripten/blob/3.1.14/LICENSE
+https://github.com/emscripten-core/emscripten/blob/3.1.14/system/lib/emmalloc.c
+
+musl libc and math routines
+--------------------------
+See LICENSE-MUSL for the complete upstream copyright and license file.
+Linked function names include sin, cos, __sin, __cos, __rem_pio2 and scalbn.
+The following additional math-source notices are preserved verbatim.
+No notice is omitted on the assumption that the project MIT license replaces it.
+
+Sources:
+https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/libc/musl/src/math/sin.c
+https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/libc/musl/src/math/cos.c
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+Sources:
+https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/libc/musl/src/math/__sin.c
+https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/libc/musl/src/math/__cos.c
+https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/libc/musl/src/math/__rem_pio2_large.c
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunSoft, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+Sources:
+https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/libc/musl/src/math/__rem_pio2.c
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunSoft, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ *
+ * Optimized by Bruce D. Evans.
+ */
+
+LLVM compiler-rt
+----------------
+The upstream toolchain's compiler-rt license and LLVM exceptions, including
+its legacy license notices, are retained in LICENSE-COMPILER-RT as a
+conservative toolchain attribution. This does not claim that every compiler-rt
+component is linked into this small binary; the exceptions apply as written.
+https://github.com/emscripten-core/emscripten/blob/3.1.14/system/lib/compiler-rt/LICENSE.TXT
